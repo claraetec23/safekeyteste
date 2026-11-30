@@ -1,3 +1,10 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+  foto      String?  @db.LongText
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -26,6 +33,13 @@ model User {
   lng          Float?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+  foto      String?  @db.LongText
 
   requestedRelationships SupportRelationship[] @relation("Requester")
   supportedRelationships SupportRelationship[] @relation("Supporter")
